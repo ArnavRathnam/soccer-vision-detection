@@ -1,0 +1,187 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# Project-specific files
+# Output directories
+outputs/
+player_crops/
+results/
+annotated_videos/
+processed_images/
+
+# Generated images and videos
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Keep only specific result files (uncomment if you want to keep some)
+# !sample_detection_result.jpg
+# !final_sample_detection_result.jpg
+# !improved_sample_detection_result.jpg
+# !siglip_team_result.jpg
+
+# Model files and weights
+*.pth
+*.pt
+*.h5
+*.pb
+*.onnx
+*.tflite
+*.bin
+*.safetensors
+
+# Dataset files (if large)
+*.zip
+*.tar.gz
+*.tar.bz2
+*.rar
+*.7z
+
+# Logs
+*.log
+logs/
+tensorboard_logs/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+*.temp
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Claude AI files
+.claude/
+
+# Large model directories (uncomment if you don't want to track them)
+# football-players-detection.v1-soccer-player-dataset.yolov8/
+
+# Cache directories
+.cache/
+cache/
+__pycache__/
+
+# UMAP and clustering visualizations
+umap_player_clustering*.png
+global_umap_video_clustering.png
+
+# Test files
+test_*.mp4
+test_*.jpg
+*_test_*
