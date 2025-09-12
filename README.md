@@ -2,6 +2,10 @@
 
 A comprehensive computer vision system for soccer analysis featuring advanced player detection, team separation, field mapping, and tactical analysis using multiple AI models and techniques.
 
+## 📹 **Sample Output Video**
+
+🎬 **[View Sample Video Output](https://drive.google.com/file/d/1EawUyVNZG2kR0T-patr4KnG__Mtbc-wn/view?usp=drive_link)** - See the system in action with real soccer footage analysis!
+
 ## 🎯 Core Features
 
 ### 1. **Multi-Model Player Detection**
