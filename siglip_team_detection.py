@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 from inference import get_model
 import os
+from config import API_KEY, PLAYER_MODEL_ID, FIELD_MODEL_ID
 import torch
 from transformers import AutoProcessor, AutoModel
 from PIL import Image
@@ -332,12 +333,12 @@ class SigLIPTeamDetector:
 
 def main():
     # Configuration
-    API_KEY = "7BPIJt0gGiptQJperCQI"
-    MODEL_ID = "football-players-detection-3zvbc/11"
+    # Configuration loaded from environment variables
+    
     
     # Initialize detector
     print("Initializing SigLIP Team Detector...")
-    detector = SigLIPTeamDetector(API_KEY, MODEL_ID)
+    detector = SigLIPTeamDetector(API_KEY, PLAYER_MODEL_ID)
     
     # Test on sample image
     sample_image = "./football-players-detection.v1-soccer-player-dataset.yolov8/valid/images/08fd33_3_3_png.rf.61fcf6a6456fb8ed41e925e04d14faa4.jpg"

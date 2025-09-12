@@ -8,6 +8,7 @@ from transformers import AutoProcessor, AutoModel
 from PIL import Image
 from sklearn.neighbors import KNeighborsClassifier
 import os
+from config import API_KEY, PLAYER_MODEL_ID, FIELD_MODEL_ID
 from ultralytics import YOLO
 import supervision as sv
 import plotly.graph_objects as go
@@ -1178,12 +1179,12 @@ class EfficientSigLIPVideoDetector:
 
 def main():
     # Configuration
-    API_KEY = "7BPIJt0gGiptQJperCQI"
-    MODEL_ID = "football-players-detection-3zvbc/11"
+    # Configuration loaded from environment variables
+    
     
     # Initialize efficient detector
     print("🚀 Initializing Efficient SigLIP Video Detector...")
-    detector = EfficientSigLIPVideoDetector(API_KEY, MODEL_ID)
+    detector = EfficientSigLIPVideoDetector(API_KEY, PLAYER_MODEL_ID)
     
     # Test video processing
     test_video = "./test_clip_3.mp4"

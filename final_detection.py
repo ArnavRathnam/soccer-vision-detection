@@ -3,6 +3,7 @@ import numpy as np
 from inference import get_model
 import supervision as sv
 import os
+from config import API_KEY, PLAYER_MODEL_ID
 
 class FinalFootballDetector:
     def __init__(self, api_key, model_id):
@@ -215,13 +216,9 @@ class FinalFootballDetector:
             print(f"Saved processed video to: {output_path}")
 
 def main():
-    # Configuration
-    API_KEY = "7BPIJt0gGiptQJperCQI"
-    #MODEL_ID = "football-players-detection-3zvbc-hkxcb/1"
-    MODEL_ID = "football-players-detection-3zvbc/11"
-    
+    # Configuration loaded from environment variables
     # Initialize detector
-    detector = FinalFootballDetector(API_KEY, MODEL_ID)
+    detector = FinalFootballDetector(API_KEY, PLAYER_MODEL_ID)
     
     # Test on a sample image from dataset
     sample_image = "./football-players-detection.v1-soccer-player-dataset.yolov8/valid/images/08fd33_3_3_png.rf.61fcf6a6456fb8ed41e925e04d14faa4.jpg"

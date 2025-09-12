@@ -8,6 +8,7 @@ from sports.common.view import ViewTransformer
 from sports.configs.soccer import SoccerPitchConfiguration
 from sports.annotators.soccer import draw_pitch, draw_points_on_pitch
 import os
+from config import API_KEY, PLAYER_MODEL_ID, FIELD_MODEL_ID
 from efficient_siglip_video import EfficientSigLIPVideoDetector
 
 class UltimateTacticalMapping:
@@ -564,9 +565,9 @@ class UltimateTacticalMapping:
 
 def main():
     # Configuration
-    API_KEY = "7BPIJt0gGiptQJperCQI"
-    FIELD_MODEL_ID = "football-field-detection-f07vi/15"
-    PLAYER_MODEL_ID = "football-players-detection-3zvbc/11"
+    # Configuration loaded from environment variables
+    
+    PLAYER_
     
     # Initialize ultimate tactical mapping
     print("🚀 Initializing ULTIMATE Tactical Mapping System (50 Training Frames)...")

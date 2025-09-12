@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 from inference import get_model
 import os
+from config import API_KEY, PLAYER_MODEL_ID, FIELD_MODEL_ID
 
 class FootballFieldKeypoints:
     def __init__(self, api_key, field_model_id):
@@ -256,11 +257,10 @@ class FootballFieldKeypoints:
         
         print(f"✅ Keypoint detection video saved to: {output_path}")
 
-
 def main():
     # Configuration
-    API_KEY = "7BPIJt0gGiptQJperCQI"
-    FIELD_MODEL_ID = "football-field-detection-f07vi/15"
+    # Configuration loaded from environment variables
+    
     
     # Initialize keypoint detector
     print("Initializing Football Field Keypoint Detector...")
@@ -292,7 +292,6 @@ def main():
     print("  - Size indicates confidence level")
     print("  - Label shows class ID and confidence score")
     print("  - Different colors for different keypoint classes")
-
 
 if __name__ == "__main__":
     main()

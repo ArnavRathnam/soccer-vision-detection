@@ -5,6 +5,7 @@ from field_keypoints import FootballFieldKeypoints
 from sports.common.view import ViewTransformer as SportsViewTransformer
 from sports.configs.soccer import SoccerPitchConfiguration
 import os
+from config import API_KEY, PLAYER_MODEL_ID, FIELD_MODEL_ID
 
 class ViewTransformer:
     """ViewTransformer exactly like in the reference code"""
@@ -258,7 +259,6 @@ class ExactReferenceImplementation:
                 cv2.putText(frame, line, (text_x, y_pos), 
                            cv2.FONT_HERSHEY_SIMPLEX, 0.4, (200, 200, 200), 1)
 
-
     def process_exact_reference_video(self, video_path, output_path=None):
         """Process video using EXACT reference implementation"""
         print(f"🎬 Processing video with EXACT reference approach: {os.path.basename(video_path)}")
@@ -440,8 +440,8 @@ class ExactReferenceImplementation:
 
 def main():
     # Configuration
-    API_KEY = "7BPIJt0gGiptQJperCQI"
-    FIELD_MODEL_ID = "football-field-detection-f07vi/15"
+    # Configuration loaded from environment variables
+    
     
     # Initialize exact reference implementation
     print("🚀 Initializing EXACT Reference Implementation...")
