@@ -106,19 +106,18 @@ class SigLIPTeamDetector:
         
         print(f"Clustering {len(embeddings)} players...")
         
-        # Apply UMAP for dimensionality reduction
+        # Apply UMAP for dimensionality reduction (no random_state for parallelism)
         umap_reducer = umap.UMAP(
             n_components=3,
             n_neighbors=min(15, len(embeddings) - 1),
             min_dist=0.1,
-            metric='cosine',
-            random_state=42
+            metric='cosine'
         )
         
         umap_embeddings = umap_reducer.fit_transform(embeddings)
         
-        # Apply KMeans clustering on UMAP embeddings
-        kmeans = KMeans(n_clusters=n_clusters, random_state=42, n_init=10)
+        # Apply KMeans clustering on UMAP embeddings (no random_state for parallelism)
+        kmeans = KMeans(n_clusters=n_clusters, n_init=10)
         cluster_labels = kmeans.fit_predict(umap_embeddings)
         
         # Create team assignments
@@ -238,6 +237,9 @@ class SigLIPTeamDetector:
         else:
             print("Not enough players for clustering, showing all as team_1")
             team_assignments = {i: 'team_1' for i in range(len(player_info))}
+        
+        # Store team assignments for external access
+        self.last_team_assignments = team_assignments
         
         # Draw annotations with team assignments
         annotated_image = self.draw_team_annotations(image, predictions, player_info, team_assignments)

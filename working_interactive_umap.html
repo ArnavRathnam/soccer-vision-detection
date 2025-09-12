@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive UMAP Player Clustering</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        .container { display: flex; height: 100vh; }
+        .plot-container { flex: 1; padding: 10px; }
+        .sidebar { width: 300px; padding: 20px; background: #f8f9fa; overflow-y: auto; border-left: 1px solid #ddd; }
+        .player-info { margin: 20px 0; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .player-image { max-width: 100%; height: auto; border: 2px solid #ddd; border-radius: 4px; }
+        .team1 { color: #1f77b4; font-weight: bold; }
+        .team2 { color: #ff7f0e; font-weight: bold; }
+        #plotly-div { width: 100%; height: 100%; }
+        .error { color: #dc3545; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="plot-container">
+            <div id="plotly-div"></div>
+        </div>
+        <div class="sidebar">
+            <h3>🏃‍♂️ Player Information</h3>
+            <div id="player-details">
+                <p>Click on a point to see player details</p>
+                <p class="error">Note: Images will only load if you open this file from a local web server due to browser security restrictions.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        console.log('Starting interactive UMAP visualization...');
+        
+        const plotData = [
+  {
+    "x": -0.8433639407157898,
+    "y": 1.3399502038955688,
+    "z": 1.2757658958435059,
+    "team": "team_1",
+    "frame": 30,
+    "player": 0,
+    "confidence": 0.9341552257537842,
+    "image_path": "./training_player_crops/frame_30_player_0.png"
+  },
+  {
+    "x": -1.3960294723510742,
+    "y": 2.640259265899658,
+    "z": 2.492307662963867,
+    "team": "team_1",
+    "frame": 30,
+    "player": 1,
+    "confidence": 0.929440438747406,
+    "image_path": "./training_player_crops/frame_30_player_1.png"
+  },
+  {
+    "x": -1.3186475038528442,
+    "y": 2.5777812004089355,
+    "z": 2.4112765789031982,
+    "team": "team_1",
+    "frame": 30,
+    "player": 2,
+    "confidence": 0.9153560400009155,
+    "image_path": "./training_player_crops/frame_30_player_2.png"
+  },
+  {
+    "x": -0.993446946144104,
+    "y": 3.504317283630371,
+    "z": 2.6878888607025146,
+    "team": "team_1",
+    "frame": 30,
+    "player": 3,
+    "confidence": 0.9145963191986084,
+    "image_path": "./training_player_crops/frame_30_player_3.png"
+  },
+  {
+    "x": -0.006230909842997789,
+    "y": 3.5079054832458496,
+    "z": 2.4232723712921143,
+    "team": "team_1",
+    "frame": 30,
+    "player": 4,
+    "confidence": 0.9024378061294556,
+    "image_path": "./training_player_crops/frame_30_player_4.png"
+  },
+  {
+    "x": -1.1346300840377808,
+    "y": 3.5484931468963623,
+    "z": 2.24737811088562,
+    "team": "team_1",
+    "frame": 30,
+    "player": 5,
+    "confidence": 0.9005297422409058,
+    "image_path": "./training_player_crops/frame_30_player_5.png"
+  },
+  {
+    "x": 0.6359384059906006,
+    "y": 2.9561421871185303,
+    "z": 2.3412692546844482,
+    "team": "team_1",
+    "frame": 30,
+    "player": 6,
+    "confidence": 0.9005297422409058,
+    "image_path": "./training_player_crops/frame_30_player_6.png"
+  },
+  {
+    "x": 0.7855005264282227,
+    "y": 2.585632562637329,
+    "z": 1.8517709970474243,
+    "team": "team_1",
+    "frame": 30,
+    "player": 7,
+    "confidence": 0.8985886573791504,
+    "image_path": "./training_player_crops/frame_30_player_7.png"
+  },
+  {
+    "x": 0.08156980574131012,
+    "y": 2.994633197784424,
+    "z": 2.5370872020721436,
+    "team": "team_1",
+    "frame": 30,
+    "player": 8,
+    "confidence": 0.8967949151992798,
+    "image_path": "./training_player_crops/frame_30_player_8.png"
+  },
+  {
+    "x": 1.019068956375122,
+    "y": 2.4431304931640625,
+    "z": 1.7207919359207153,
+    "team": "team_1",
+    "frame": 30,
+    "player": 9,
+    "confidence": 0.8936811685562134,
+    "image_path": "./training_player_crops/frame_30_player_9.png"
+  },
+  {
+    "x": 2.2374398708343506,
+    "y": 2.279971122741699,
+    "z": 0.49444085359573364,
+    "team": "team_2",
+    "frame": 30,
+    "player": 10,
+    "confidence": 0.8916224837303162,
+    "image_path": "./training_player_crops/frame_30_player_10.png"
+  },
+  {
+    "x": 0.768181324005127,
+    "y": 3.485248327255249,
+    "z": 1.9605711698532104,
+    "team": "team_1",
+    "frame": 30,
+    "player": 11,
+    "confidence": 0.8875949382781982,
+    "image_path": "./training_player_crops/frame_30_player_11.png"
+  },
+  {
+    "x": -1.2006031274795532,
+    "y": 0.9242178201675415,
+    "z": 0.3081386387348175,
+    "team": "team_1",
+    "frame": 30,
+    "player": 12,
+    "confidence": 0.8850367069244385,
+    "image_path": "./training_player_crops/frame_30_player_12.png"
+  },
+  {
+    "x": 3.084406852722168,
+    "y": 1.9586219787597656,
+    "z": 0.006696014665067196,
+    "team": "team_2",
+    "frame": 30,
+    "player": 13,
+    "confidence": 0.8768454194068909,
+    "image_path": "./training_player_crops/frame_30_player_13.png"
+  },
+  {
+    "x": -1.212004542350769,
+    "y": 1.4839493036270142,
+    "z": 0.884279727935791,
+    "team": "team_1",
+    "frame": 30,
+    "player": 14,
+    "confidence": 0.8735388517379761,
+    "image_path": "./training_player_crops/frame_30_player_14.png"
+  },
+  {
+    "x": 2.2750601768493652,
+    "y": 1.3400799036026,
+    "z": 0.36011427640914917,
+    "team": "team_2",
+    "frame": 30,
+    "player": 15,
+    "confidence": 0.8725646734237671,
+    "image_path": "./training_player_crops/frame_30_player_15.png"
+  },
+  {
+    "x": 2.704724073410034,
+    "y": 2.294003486633301,
+    "z": 0.12741108238697052,
+    "team": "team_2",
+    "frame": 30,
+    "player": 16,
+    "confidence": 0.8725646734237671,
+    "image_path": "./training_player_crops/frame_30_player_16.png"
+  },
+  {
+    "x": 0.8351255655288696,
+    "y": 3.038544178009033,
+    "z": 0.8961020112037659,
+    "team": "team_1",
+    "frame": 30,
+    "player": 17,
+    "confidence": 0.6782203912734985,
+    "image_path": "./training_player_crops/frame_30_player_17.png"
+  },
+  {
+    "x": -1.1564546823501587,
+    "y": 1.6827044486999512,
+    "z": 0.5542023777961731,
+    "team": "team_1",
+    "frame": 30,
+    "player": 18,
+    "confidence": 0.4564400613307953,
+    "image_path": "./training_player_crops/frame_30_player_18.png"
+  },
+  {
+    "x": -1.2172232866287231,
+    "y": 2.141566276550293,
+    "z": 2.2616126537323,
+    "team": "team_1",
+    "frame": 60,
+    "player": 0,
+    "confidence": 0.926835298538208,
+    "image_path": "./training_player_crops/frame_60_player_0.png"
+  },
+  {
+    "x": -0.1555892378091812,
+    "y": 3.1401913166046143,
+    "z": 2.730809211730957,
+    "team": "team_1",
+    "frame": 60,
+    "player": 1,
+    "confidence": 0.9219218492507935,
+    "image_path": "./training_player_crops/frame_60_player_1.png"
+  },
+  {
+    "x": 1.4662418365478516,
+    "y": 1.192732572555542,
+    "z": 0.34894418716430664,
+    "team": "team_2",
+    "frame": 60,
+    "player": 2,
+    "confidence": 0.9155072569847107,
+    "image_path": "./training_player_crops/frame_60_player_2.png"
+  },
+  {
+    "x": 2.4081480503082275,
+    "y": 1.7943073511123657,
+    "z": 0.3960404396057129,
+    "team": "team_2",
+    "frame": 60,
+    "player": 3,
+    "confidence": 0.915204644203186,
+    "image_path": "./training_player_crops/frame_60_player_3.png"
+  },
+  {
+    "x": 0.3999863862991333,
+    "y": 2.7419729232788086,
+    "z": 2.47145938873291,
+    "team": "team_1",
+    "frame": 60,
+    "player": 4,
+    "confidence": 0.9147487878799438,
+    "image_path": "./training_player_crops/frame_60_player_4.png"
+  },
+  {
+    "x": 0.4820955991744995,
+    "y": 3.2331085205078125,
+    "z": 2.1625022888183594,
+    "team": "team_1",
+    "frame": 60,
+    "player": 5,
+    "confidence": 0.9121235609054565,
+    "image_path": "./training_player_crops/frame_60_player_5.png"
+  },
+  {
+    "x": 1.9569497108459473,
+    "y": 1.1032496690750122,
+    "z": 0.49894896149635315,
+    "team": "team_2",
+    "frame": 60,
+    "player": 6,
+    "confidence": 0.9086179137229919,
+    "image_path": "./training_player_crops/frame_60_player_6.png"
+  },
+  {
+    "x": -0.7791953682899475,
+    "y": 3.061136245727539,
+    "z": 2.6473636627197266,
+    "team": "team_1",
+    "frame": 60,
+    "player": 7,
+    "confidence": 0.9046505689620972,
+    "image_path": "./training_player_crops/frame_60_player_7.png"
+  },
+  {
+    "x": -0.46885278820991516,
+    "y": 2.2173101902008057,
+    "z": 2.358558416366577,
+    "team": "team_1",
+    "frame": 60,
+    "player": 8,
+    "confidence": 0.9022656679153442,
+    "image_path": "./training_player_crops/frame_60_player_8.png"
+  },
+  {
+    "x": 2.8027961254119873,
+    "y": 1.4626729488372803,
+    "z": 0.1831803321838379,
+    "team": "team_2",
+    "frame": 60,
+    "player": 9,
+    "confidence": 0.8984105587005615,
+    "image_path": "./training_player_crops/frame_60_player_9.png"
+  },
+  {
+    "x": -1.09004807472229,
+    "y": 0.9174262285232544,
+    "z": -0.01339640561491251,
+    "team": "team_1",
+    "frame": 60,
+    "player": 10,
+    "confidence": 0.887984037399292,
+    "image_path": "./training_player_crops/frame_60_player_10.png"
+  },
+  {
+    "x": 2.9539270401000977,
+    "y": 2.1483805179595947,
+    "z": -0.14322088658809662,
+    "team": "team_2",
+    "frame": 60,
+    "player": 11,
+    "confidence": 0.8870090246200562,
+    "image_path": "./training_player_crops/frame_60_player_11.png"
+  },
+  {
+    "x": -0.7716363668441772,
+    "y": 0.8262184262275696,
+    "z": 0.4792221784591675,
+    "team": "team_1",
+    "frame": 60,
+    "player": 12,
+    "confidence": 0.8832359910011292,
+    "image_path": "./training_player_crops/frame_60_player_12.png"
+  },
+  {
+    "x": 1.0390475988388062,
+    "y": 3.300252914428711,
+    "z": 1.8066895008087158,
+    "team": "team_1",
+    "frame": 60,
+    "player": 13,
+    "confidence": 0.8762112855911255,
+    "image_path": "./training_player_crops/frame_60_player_13.png"
+  },
+  {
+    "x": -1.1992162466049194,
+    "y": 3.3701188564300537,
+    "z": 2.925142765045166,
+    "team": "team_1",
+    "frame": 60,
+    "player": 14,
+    "confidence": 0.8576489686965942,
+    "image_path": "./training_player_crops/frame_60_player_14.png"
+  },
+  {
+    "x": 1.1282330751419067,
+    "y": 2.9275479316711426,
+    "z": 0.9571369886398315,
+    "team": "team_2",
+    "frame": 60,
+    "player": 15,
+    "confidence": 0.8237541317939758,
+    "image_path": "./training_player_crops/frame_60_player_15.png"
+  },
+  {
+    "x": -0.9048798680305481,
+    "y": 0.8885967135429382,
+    "z": 0.952405571937561,
+    "team": "team_1",
+    "frame": 60,
+    "player": 16,
+    "confidence": 0.8124212622642517,
+    "image_path": "./training_player_crops/frame_60_player_16.png"
+  },
+  {
+    "x": 0.2475946992635727,
+    "y": 2.2485408782958984,
+    "z": 1.9659647941589355,
+    "team": "team_1",
+    "frame": 60,
+    "player": 17,
+    "confidence": 0.7769615650177002,
+    "image_path": "./training_player_crops/frame_60_player_17.png"
+  },
+  {
+    "x": -1.1494479179382324,
+    "y": 1.875844955444336,
+    "z": 1.525636911392212,
+    "team": "team_1",
+    "frame": 60,
+    "player": 18,
+    "confidence": 0.5768399834632874,
+    "image_path": "./training_player_crops/frame_60_player_18.png"
+  },
+  {
+    "x": 3.2045371532440186,
+    "y": 2.2167294025421143,
+    "z": -0.21839074790477753,
+    "team": "team_2",
+    "frame": 60,
+    "player": 19,
+    "confidence": 0.31373506784439087,
+    "image_path": "./training_player_crops/frame_60_player_19.png"
+  },
+  {
+    "x": -0.855613648891449,
+    "y": 1.5667304992675781,
+    "z": 0.6897327899932861,
+    "team": "team_1",
+    "frame": 90,
+    "player": 0,
+    "confidence": 0.9256343245506287,
+    "image_path": "./training_player_crops/frame_90_player_0.png"
+  },
+  {
+    "x": 2.409165382385254,
+    "y": 1.2279417514801025,
+    "z": 0.09395819157361984,
+    "team": "team_2",
+    "frame": 90,
+    "player": 1,
+    "confidence": 0.9240047931671143,
+    "image_path": "./training_player_crops/frame_90_player_1.png"
+  },
+  {
+    "x": -1.0368493795394897,
+    "y": 1.2355371713638306,
+    "z": 0.2586781084537506,
+    "team": "team_1",
+    "frame": 90,
+    "player": 2,
+    "confidence": 0.9230391979217529,
+    "image_path": "./training_player_crops/frame_90_player_2.png"
+  },
+  {
+    "x": -0.8914037346839905,
+    "y": 3.729539632797241,
+    "z": 2.3695950508117676,
+    "team": "team_1",
+    "frame": 90,
+    "player": 3,
+    "confidence": 0.9125920534133911,
+    "image_path": "./training_player_crops/frame_90_player_3.png"
+  },
+  {
+    "x": -0.408664733171463,
+    "y": 3.5550637245178223,
+    "z": 2.23447322845459,
+    "team": "team_1",
+    "frame": 90,
+    "player": 4,
+    "confidence": 0.9125920534133911,
+    "image_path": "./training_player_crops/frame_90_player_4.png"
+  },
+  {
+    "x": -1.3120903968811035,
+    "y": 0.9992755055427551,
+    "z": 0.43479278683662415,
+    "team": "team_1",
+    "frame": 90,
+    "player": 5,
+    "confidence": 0.9107043743133545,
+    "image_path": "./training_player_crops/frame_90_player_5.png"
+  },
+  {
+    "x": -1.197510004043579,
+    "y": 3.789480686187744,
+    "z": 2.502075672149658,
+    "team": "team_1",
+    "frame": 90,
+    "player": 6,
+    "confidence": 0.9094254970550537,
+    "image_path": "./training_player_crops/frame_90_player_6.png"
+  },
+  {
+    "x": -0.34921565651893616,
+    "y": 2.5688540935516357,
+    "z": 2.6303765773773193,
+    "team": "team_1",
+    "frame": 90,
+    "player": 7,
+    "confidence": 0.9087799787521362,
+    "image_path": "./training_player_crops/frame_90_player_7.png"
+  },
+  {
+    "x": -0.6869757175445557,
+    "y": 2.0243802070617676,
+    "z": 2.1325109004974365,
+    "team": "team_1",
+    "frame": 90,
+    "player": 8,
+    "confidence": 0.9071478843688965,
+    "image_path": "./training_player_crops/frame_90_player_8.png"
+  },
+  {
+    "x": -0.8130105137825012,
+    "y": 1.7003461122512817,
+    "z": 2.1242356300354004,
+    "team": "team_1",
+    "frame": 90,
+    "player": 9,
+    "confidence": 0.9038048386573792,
+    "image_path": "./training_player_crops/frame_90_player_9.png"
+  },
+  {
+    "x": 1.939637541770935,
+    "y": 1.813425898551941,
+    "z": 0.6616973280906677,
+    "team": "team_2",
+    "frame": 90,
+    "player": 10,
+    "confidence": 0.9019206762313843,
+    "image_path": "./training_player_crops/frame_90_player_10.png"
+  },
+  {
+    "x": -0.7112008333206177,
+    "y": 1.117518424987793,
+    "z": 0.840059757232666,
+    "team": "team_1",
+    "frame": 90,
+    "player": 11,
+    "confidence": 0.9015746116638184,
+    "image_path": "./training_player_crops/frame_90_player_11.png"
+  },
+  {
+    "x": 3.209214687347412,
+    "y": 2.340052843093872,
+    "z": 0.10325149446725845,
+    "team": "team_2",
+    "frame": 90,
+    "player": 12,
+    "confidence": 0.8936811685562134,
+    "image_path": "./training_player_crops/frame_90_player_12.png"
+  },
+  {
+    "x": 1.7186882495880127,
+    "y": 2.5249428749084473,
+    "z": 1.3084841966629028,
+    "team": "team_2",
+    "frame": 90,
+    "player": 13,
+    "confidence": 0.887984037399292,
+    "image_path": "./training_player_crops/frame_90_player_13.png"
+  },
+  {
+    "x": -0.9154878258705139,
+    "y": 2.5839970111846924,
+    "z": 2.044853448867798,
+    "team": "team_1",
+    "frame": 90,
+    "player": 14,
+    "confidence": 0.8844391107559204,
+    "image_path": "./training_player_crops/frame_90_player_14.png"
+  },
+  {
+    "x": 3.008439064025879,
+    "y": 1.788120985031128,
+    "z": 0.15458589792251587,
+    "team": "team_2",
+    "frame": 90,
+    "player": 15,
+    "confidence": 0.8844391107559204,
+    "image_path": "./training_player_crops/frame_90_player_15.png"
+  },
+  {
+    "x": 2.3623642921447754,
+    "y": 1.6800040006637573,
+    "z": 0.8641549944877625,
+    "team": "team_2",
+    "frame": 90,
+    "player": 16,
+    "confidence": 0.8824279308319092,
+    "image_path": "./training_player_crops/frame_90_player_16.png"
+  },
+  {
+    "x": 1.1898728609085083,
+    "y": 3.011690616607666,
+    "z": 1.906517505645752,
+    "team": "team_1",
+    "frame": 90,
+    "player": 17,
+    "confidence": 0.8733228445053101,
+    "image_path": "./training_player_crops/frame_90_player_17.png"
+  },
+  {
+    "x": -0.720221221446991,
+    "y": 3.8906776905059814,
+    "z": 2.0760791301727295,
+    "team": "team_1",
+    "frame": 90,
+    "player": 18,
+    "confidence": 0.869714617729187,
+    "image_path": "./training_player_crops/frame_90_player_18.png"
+  }
+];
+        console.log(`Loaded ${plotData.length} player data points`);
+        
+        // Separate data by team
+        const team1Data = plotData.filter(p => p.team === 'team_1');
+        const team2Data = plotData.filter(p => p.team === 'team_2');
+        
+        console.log(`Team 1: ${team1Data.length} players, Team 2: ${team2Data.length} players`);
+        
+        // Create traces for each team
+        const trace1 = {
+            x: team1Data.map(p => p.x),
+            y: team1Data.map(p => p.y),
+            z: team1Data.map(p => p.z),
+            mode: 'markers',
+            type: 'scatter3d',
+            name: 'Team 1',
+            marker: { 
+                size: 8, 
+                color: '#1f77b4',
+                opacity: 0.8
+            },
+            customdata: team1Data,
+            hovertemplate: '<b>Team 1</b><br>' +
+                          'Frame: %{customdata.frame}<br>' +
+                          'Player: %{customdata.player}<br>' +
+                          'Confidence: %{customdata.confidence:.2f}<br>' +
+                          '<extra></extra>'
+        };
+        
+        const trace2 = {
+            x: team2Data.map(p => p.x),
+            y: team2Data.map(p => p.y),
+            z: team2Data.map(p => p.z),
+            mode: 'markers',
+            type: 'scatter3d',
+            name: 'Team 2',
+            marker: { 
+                size: 8, 
+                color: '#ff7f0e',
+                opacity: 0.8
+            },
+            customdata: team2Data,
+            hovertemplate: '<b>Team 2</b><br>' +
+                          'Frame: %{customdata.frame}<br>' +
+                          'Player: %{customdata.player}<br>' +
+                          'Confidence: %{customdata.confidence:.2f}<br>' +
+                          '<extra></extra>'
+        };
+        
+        const layout = {
+            title: {
+                text: 'Interactive UMAP Player Clustering (58 players)',
+                font: { size: 16 }
+            },
+            scene: {
+                xaxis: { title: 'UMAP Dimension 1' },
+                yaxis: { title: 'UMAP Dimension 2' },
+                zaxis: { title: 'UMAP Dimension 3' },
+                camera: {
+                    eye: { x: 1.5, y: 1.5, z: 1.5 }
+                }
+            },
+            margin: { l: 0, r: 0, t: 40, b: 0 }
+        };
+        
+        console.log('Creating plot...');
+        
+        // Create the plot
+        Plotly.newPlot('plotly-div', [trace1, trace2], layout)
+            .then(() => {
+                console.log('Plot created successfully!');
+                
+                // Add click event handler
+                document.getElementById('plotly-div').on('plotly_click', function(data) {
+                    console.log('Point clicked:', data);
+                    
+                    if (data.points.length > 0) {
+                        const point = data.points[0];
+                        const playerData = point.customdata;
+                        
+                        console.log('Player data:', playerData);
+                        
+                        const detailsDiv = document.getElementById('player-details');
+                        
+                        const imageHtml = playerData.image_path ? 
+                            `<img src="${playerData.image_path}" class="player-image" alt="Player Image" 
+                                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                             <p class="error" style="display:none;">Image not available (try serving from local server)</p>` :
+                            '<p class="error">No image available</p>';
+                        
+                        detailsDiv.innerHTML = `
+                            <div class="player-info">
+                                <h4 class="${playerData.team === 'team_1' ? 'team1' : 'team2'}">${playerData.team.toUpperCase()}</h4>
+                                <p><strong>Frame:</strong> ${playerData.frame}</p>
+                                <p><strong>Player:</strong> ${playerData.player}</p>
+                                <p><strong>Confidence:</strong> ${playerData.confidence.toFixed(2)}</p>
+                                <p><strong>UMAP Position:</strong></p>
+                                <ul>
+                                    <li>X: ${playerData.x.toFixed(3)}</li>
+                                    <li>Y: ${playerData.y.toFixed(3)}</li>
+                                    <li>Z: ${playerData.z.toFixed(3)}</li>
+                                </ul>
+                                ${imageHtml}
+                            </div>
+                        `;
+                    }
+                });
+            })
+            .catch(err => {
+                console.error('Plot creation failed:', err);
+                document.getElementById('plotly-div').innerHTML = 
+                    '<p style="color: red; padding: 20px;">Failed to create plot: ' + err.message + '</p>';
+            });
+        
+        console.log('Script setup completed.');
+    </script>
+</body>
+</html>

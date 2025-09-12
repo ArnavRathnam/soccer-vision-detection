@@ -283,7 +283,7 @@ def main():
     print("Processing test video with field keypoints...")
     print("=" * 70)
     
-    detector.process_video_keypoints("./test_clip_2.mp4", confidence_threshold=0.3, keypoint_confidence=0.05)
+    detector.process_video_keypoints("./test_clip_3.mp4", confidence_threshold=0.3, keypoint_confidence=0.05)
     
     print("\n✅ Field keypoint detection complete!")
     print("\nKeypoint visualization:")
